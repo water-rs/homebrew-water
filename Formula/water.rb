@@ -1,21 +1,21 @@
 class Water < Formula
   desc "Cross-platform tooling for WaterUI applications"
   homepage "https://github.com/water-rs/waterui"
-  version "0.6.0"
+  version "0.6.1"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/water-rs/waterui/releases/download/cli/v0.6.0/waterui-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "2e0a4d64ad1be7022e5a795ec2db3fb573cd3f27922c5dfa47d1bc3e45a7ab45"
+      url "https://github.com/water-rs/waterui/releases/download/cli/v0.6.1/waterui-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "9af9a98f4fe23ffd5b78075ea7c4ed6034fa89dd6cadf587571a044c321e84b9"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/water-rs/waterui/releases/download/cli/v0.6.0/waterui-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "340dfff4297f4309141fbcb3eacf8a02fad5f835bff26747fa667e7677a0c2c9"
+      url "https://github.com/water-rs/waterui/releases/download/cli/v0.6.1/waterui-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "bc1a51b0c62beb60fb6290393402f19a7c9c9d5d94bdf563727cf5f869b688c3"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/water-rs/waterui/releases/download/cli/v0.6.0/waterui-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "566439c64678b6bc969b350f3dca6fcd11b3c879a69d04cd134299764233b897"
+      url "https://github.com/water-rs/waterui/releases/download/cli/v0.6.1/waterui-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "09b1a8ae366ce837033f967c0ac65fe60160ded621c775ed6b87b23132e2a61b"
     end
   end
   license any_of: ["Apache-2.0", "MIT"]
