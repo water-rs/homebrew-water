@@ -1,25 +1,21 @@
 class Water < Formula
   desc "Cross-platform tooling for WaterUI applications"
-  homepage "https://github.com/water-rs/cli"
-  version "0.4.3"
+  homepage "https://github.com/water-rs/waterui"
+  version "0.6.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/water-rs/cli/releases/download/v0.4.3/waterui-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "1d728d3dbf94c00571f0e472e62786ab42b52eb1e52dfaeec01b94e73bd65ccb"
-    end
-    if Hardware::CPU.intel?
-      url "https://github.com/water-rs/cli/releases/download/v0.4.3/waterui-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "dbd61b8f52a6be20fadc49af54b838b68aad4a374e116959b21271dadc6f9bd0"
+      url "https://github.com/water-rs/waterui/releases/download/cli/v0.6.0/waterui-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "2e0a4d64ad1be7022e5a795ec2db3fb573cd3f27922c5dfa47d1bc3e45a7ab45"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/water-rs/cli/releases/download/v0.4.3/waterui-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "39a30d60d7d132996cc1caae8c75678d2b97e5d05f4cd366a977b7b7eb83be7f"
+      url "https://github.com/water-rs/waterui/releases/download/cli/v0.6.0/waterui-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "340dfff4297f4309141fbcb3eacf8a02fad5f835bff26747fa667e7677a0c2c9"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/water-rs/cli/releases/download/v0.4.3/waterui-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "c4de820de3f765ba6da543440435ef80941e1e19c30ffce0c2deeee41e66b70c"
+      url "https://github.com/water-rs/waterui/releases/download/cli/v0.6.0/waterui-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "566439c64678b6bc969b350f3dca6fcd11b3c879a69d04cd134299764233b897"
     end
   end
   license any_of: ["Apache-2.0", "MIT"]
@@ -28,9 +24,10 @@ class Water < Formula
     "aarch64-apple-darwin": {},
     "aarch64-pc-windows-gnu": {},
     "aarch64-unknown-linux-gnu": {},
-    "x86_64-apple-darwin": {},
     "x86_64-pc-windows-gnu": {},
-    "x86_64-unknown-linux-gnu": {}
+    "x86_64-unknown-linux-gnu": {},
+    "x86_64-unknown-linux-musl-dynamic": {},
+    "x86_64-unknown-linux-musl-static": {}
   }
 
   def target_triple
@@ -50,9 +47,6 @@ class Water < Formula
 
   def install
     if OS.mac? && Hardware::CPU.arm?
-      bin.install "water"
-    end
-    if OS.mac? && Hardware::CPU.intel?
       bin.install "water"
     end
     if OS.linux? && Hardware::CPU.arm?
